@@ -827,7 +827,7 @@ class WiringTest(unittest.TestCase):
 
     def test_claude_action_pin_is_unchanged(self):
         self.assertEqual(_read(REUSABLE).count(
-            "uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23"), 1)
+            "uses: anthropics/claude-code-action@a874e9ecd7bb36efdad65429c6b35815f5a08f10"), 1)
 
 
 class CalledJobNameTest(unittest.TestCase):
