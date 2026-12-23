@@ -6,7 +6,6 @@ which is D3's rung-1 store-write path. Money fields are stored as
 {"amount": "<minor units>", "currency": "USD"} per RFC-0044 §1.
 """
 import argparse
-import hashlib
 import json
 import random
 import sqlite3
