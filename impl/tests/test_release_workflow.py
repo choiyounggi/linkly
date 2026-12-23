@@ -267,7 +267,7 @@ class ImageJobWiringTest(unittest.TestCase):
         text = _read()
         for action, sha, version in [
             ("docker/setup-buildx-action", "f87e5991a6d7451dcb8d9637bfbc97413f497069", "v4.4.1"),
-            ("docker/login-action", "dbcb813823bdd20940b903addbd779551569679f", "v4.6.0"),
+            ("docker/login-action", "8aa5831fb8d48d8f76594c7ddde61ae58019f550", "v4.8.0"),
             ("docker/build-push-action", "c3c9e263c25d99ce0380d002d59b67737d91b0dc", "v7.4.0"),
         ]:
             self.assertIn("uses: %s@%s # %s" % (action, sha, version), text)

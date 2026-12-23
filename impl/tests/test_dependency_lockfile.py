@@ -226,7 +226,7 @@ class GroupPinTest(unittest.TestCase):
         pyproject = {"dependency-groups": {"coverage": ["coverage==7.16.0"]}, "project": {}}
         self.assertEqual(
             group_pin_problems(pyproject, {"coverage": _read(COVERAGE_PATH)}),
-            ["coverage: group pins 7.16.0, lock pins 7.17.0"],
+            ["coverage: group pins 7.16.0, lock pins 7.17.2"],
         )
 
     def test_group_pin_missing_from_lock_is_reported(self):

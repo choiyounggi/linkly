@@ -23,15 +23,26 @@ lnpl = "lnpl.cli:main"
 # Pinned exactly, not floated: a new ruff release can add rules to a selected
 # family, which turns a green CI red with no change to this repo's code.
 [project.optional-dependencies]
-lint = ["ruff==0.16.5"]
+lint = ["ruff==0.17.4"]
 
 # Not published (PEP 735): pinned tool inputs for the hashed lockfiles that
 # CI and the two Dockerfiles install from (issue #243). Regenerate: docs/CI-GATES.md.
 [dependency-groups]
 build = ["build==1.6.1", "hatchling==1.33.0"]
-coverage = ["coverage==7.17.0"]
+coverage = ["coverage==7.17.2"]
 serve = ["gunicorn==26.2.0"]
 audit = ["pip-audit==2.10.1"]
+
+# pip-audit's own transitive deps, bumped past open Dependabot security
+# alerts (filelock, platformdirs, py-serializable) without touching
+# pip-audit's own pin above. Applies automatically to every `uv pip compile`
+# in this workspace, including the --group pyproject.toml:audit command below.
+[tool.uv]
+constraint-dependencies = [
+    "filelock>=4.3.0",
+    "platformdirs>=4.14.5",
+    "py-serializable>=2.2.0",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["impl/lnpl"]
